@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sindhu Guntupalli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE confident engineer's portfolio: things to try, not things to read
+   IDEA a backend workbench: every section is a live endpoint, console or job you can run
+   PICTURE hero is an API console that returns her profile; below, a torrent swarm, a migration diff, a ticket sync and a WhatsApp queue, all runnable
+   COLOUR warm paper ground, black ink, brick accent, a dark code slab in both themes; four peer colours
+   TYPE Schibsted Grotesk 800 for display, Schibsted Grotesk for text, JetBrains Mono only inside code
+   LAYOUT laptop: name row, console full width; featured pair side by side; phone: everything stacks, consoles stay readable */
+:root{color-scheme:light dark;--bg:light-dark(#f1eee8,#141210);--ink:light-dark(#161412,#eeeae3);--soft:light-dark(#5b554e,#ada59b);--panel:light-dark(#ffffff,#1f1c19);--line:light-dark(#d6d0c6,#36312c);--brick:light-dark(#c8371e,#f0664a);--tint:light-dark(#f8e2dc,#3a1f18);--ok:light-dark(#1f8a5a,#4cc38a);--slab:#1b1916;--slabink:#ece6dc;--pA:#e0553b;--pB:#3d7be6;--pC:#e0a21f;--pD:#2ea773}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px}
+nav b{font-weight:800;font-size:17px;display:flex;align-items:center;gap:8px}
+nav b i{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 25%,transparent)}
+nav ul{display:flex;flex-wrap:wrap;gap:2px 18px;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-weight:500;display:inline-block;padding:8px 0}
+nav a:hover{color:var(--brick)}
+h1{font-size:clamp(44px,8vw,96px);line-height:.98;letter-spacing:-.035em;margin:0;font-weight:800}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800;text-wrap:balance}
+h3{font-size:21px;line-height:1.2;margin:0;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.sub{color:var(--soft);max-width:44em;margin-top:10px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:28px}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 18px;border:1.5px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:700;background:var(--panel);cursor:pointer}
+.btn.main{background:var(--brick);border-color:var(--brick);color:#fff}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:15px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,.seg button:focus-visible,.cell:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.btn svg{width:18px;height:18px;flex:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.2vw,26px)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--tint)}
+.label{font-size:14px;font-weight:700;color:var(--soft);margin-bottom:6px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--ink);border-radius:999px;padding:3px;gap:2px;background:var(--panel)}
+.seg button{border:0;background:none;border-radius:999px;padding:7px 14px;min-height:38px;font-weight:600;font-size:15px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;align-items:end;margin-bottom:28px}
+.lead{font-size:clamp(17px,1.7vw,21px);max-width:34em;margin-top:16px}
+.meta{color:var(--soft);margin-top:10px}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.console{background:var(--slab);color:var(--slabink);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(0,0,0,.55)}
+.cbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid #34302b}
+.verb{font-family:"JetBrains Mono",monospace;font-weight:600;color:#9fd38a;font-size:15px}
+.cbar select{flex:1 1 260px;background:#26231f;color:var(--slabink);border:1px solid #423c36;border-radius:10px;padding:9px 10px;font-family:"JetBrains Mono",monospace;font-size:15px;min-height:42px}
+.send{background:var(--brick);color:#fff;border:0;border-radius:10px;padding:9px 18px;font-weight:700;min-height:42px;cursor:pointer}
+.status{padding:8px 16px;font-family:"JetBrains Mono",monospace;font-size:14px;color:#ada59b;border-bottom:1px solid #2c2925}
+.status b{color:#9fd38a}
+.console pre{margin:0;padding:16px 18px 20px;font-size:14.5px;line-height:1.6;min-height:330px;max-height:420px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.k{color:#f39a82}.s{color:#a9d98f}.n{color:#f1c76a}.p{color:#8d857a}.c{color:#8d857a;font-style:italic}.t{color:#86c8ee}.a{color:#e3b5ff}.del{background:#4a2420;display:block;margin:0 -18px;padding:0 18px}.ins{background:#1f3b2a;display:block;margin:0 -18px;padding:0 18px}
+/* featured */
+.feat{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:22px;align-items:start}
+.cs .code{background:var(--slab);color:var(--slabink);border-radius:12px;margin-top:14px;overflow:hidden}
+.cs .code .cap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 14px;font-size:14px;color:#ada59b;border-bottom:1px solid #2c2925}
+.cs pre{margin:0;padding:14px 18px;font-size:13.5px;line-height:1.6;overflow-x:auto;min-height:250px}
+.why{margin-top:12px}
+.checks{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.checks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;font-size:15px}
+.checks li i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;margin-top:1px}
+.checks li.run i{border-color:var(--brick);border-top-color:transparent;animation:spin .8s linear infinite}
+.checks li.done i{background:var(--ok);border-color:var(--ok);color:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.gain div{border-top:3px solid var(--ink);padding-top:8px;font-size:15px}
+.gain b{display:block;font-size:17px}
+/* torrent */
+.swarm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.peer{border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px;position:relative;transition:border-color .2s}
+.peer b{display:flex;align-items:center;gap:6px;font-size:15px}
+.peer b i{width:12px;height:12px;border-radius:3px}
+.peer span{color:var(--soft)}
+.peer.busy{border-color:var(--ink)}
+.peer.bad span::after{content:" · faulty";font-weight:700;color:var(--brick)}
+.file{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-top:14px}
+.cell{aspect-ratio:1;border-radius:6px;background:color-mix(in srgb,var(--ink) 8%,transparent);border:1.5px dashed var(--line);display:grid;place-items:center;font:600 12px "JetBrains Mono",monospace;color:var(--soft);transition:transform .25s,background .25s}
+.cell.fly{transform:scale(.8);border-style:solid}
+.cell.got{border:0;color:#fff;transform:scale(1)}
+.cell.ok{box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.cell.fail{background:repeating-linear-gradient(45deg,#c8371e 0 5px,#8f2413 5px 10px)!important;color:#fff;border:0}
+.bar{height:12px;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;margin-top:14px}
+.bar div{height:100%;width:0;background:var(--ink);transition:width .25s}
+.tline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15px;margin-top:6px}
+.log{background:var(--slab);color:var(--slabink);border-radius:12px;padding:10px 14px;margin-top:12px;font:13px/1.65 "JetBrains Mono",monospace;height:150px;overflow:auto}
+.log .bad{color:#ff9a85}.log .good{color:#a9d98f}
+.switch{display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer;min-height:44px}
+.switch input{width:20px;height:20px;accent-color:var(--brick)}
+/* integrations */
+.integ{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:16px 0;position:relative}
+.flow div{text-align:center;font-size:14px;font-weight:600;padding:10px 6px;border:1.5px solid var(--line);background:var(--panel);border-radius:10px;margin:0 10px;position:relative;transition:all .25s}
+.flow div.on{border-color:var(--brick);background:var(--tint)}
+.flow div+div::before{content:"";position:absolute;left:-22px;top:50%;width:20px;border-top:2px solid var(--ink)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form label{display:grid;gap:4px;font-size:14px;font-weight:700;color:var(--soft)}
+.form .full{grid-column:1/-1}
+.form input,.form select,.wa input,.wa select{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}
+.ticket{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;border:1.5px dashed var(--line);border-radius:12px;padding:12px 14px;margin-top:14px;min-height:62px}
+.pill{font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--line);white-space:nowrap}
+.pill.Open{background:#3d7be6;color:#fff}.pill.In{background:#e0a21f;color:#1b1916}.pill.Resolved{background:var(--ok);color:#fff}.pill.Closed{background:var(--ink);color:var(--bg)}
+.jtabs{margin-top:14px}
+.jbox{background:var(--slab);color:var(--slabink);border-radius:12px;margin-top:10px;overflow:hidden}
+.jbox .cap{padding:9px 14px;font:13.5px "JetBrains Mono",monospace;color:#ada59b;border-bottom:1px solid #2c2925;overflow-wrap:anywhere}
+.jbox pre{margin:0;padding:12px 16px;font-size:13.5px;line-height:1.6;min-height:200px;max-height:300px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.wa{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:18px;align-items:start}
+.wa .ctrl{display:grid;gap:10px}
+.wa label{display:grid;gap:4px;font-size:14px;font-weight:700;color:var(--soft)}
+.tpl{font:13.5px/1.6 "JetBrains Mono",monospace;background:color-mix(in srgb,var(--ink) 6%,transparent);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}
+.tpl mark{background:var(--tint);color:var(--brick);border-radius:4px;padding:0 3px}
+.phone{border-radius:34px;background:#111;padding:10px;box-shadow:0 20px 40px -24px rgba(0,0,0,.6)}
+.screen{border-radius:26px;overflow:hidden;background:#e9dfd3;height:470px;display:flex;flex-direction:column}
+.wtop{background:#1f6b57;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;font-size:15px}
+.wtop i{width:32px;height:32px;border-radius:50%;background:#e6f3ee;color:#1f6b57;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:14px}
+.wtop small{display:block;font-size:12.5px;opacity:.85}
+.chat{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#efe6da}
+.bub{background:#fff;color:#1b1916;border-radius:12px 12px 12px 4px;padding:8px 10px;font-size:14px;line-height:1.45;max-width:92%;box-shadow:0 1px 0 rgba(0,0,0,.08);white-space:pre-line;overflow-wrap:anywhere}
+.bub.preview{outline:2px dashed #1f6b57;outline-offset:2px}
+.bub small{display:block;text-align:right;color:#6d665d;font-size:12px;margin-top:2px}
+.bub small b{color:#2f8de0}
+.queue{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.queue th,.queue td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}
+.queue td:last-child{white-space:nowrap}
+/* experience + rest */
+.exp{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:32px}
+.dark{background:var(--slab);color:var(--slabink)}
+.dark .sub{color:#ada59b}
+.dark h3.h{color:#f39a82;margin-bottom:8px;font-size:18px}
+.bul{margin:0;padding-left:18px}
+.bul li{margin-bottom:7px}
+.ecols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.more .card{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px}
+.more ul{font-size:15px;margin-top:8px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:20px 28px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips span{font-size:14px;padding:4px 11px;border:1.5px solid var(--line);border-radius:999px;background:var(--panel)}
+.edu{width:100%;border-collapse:collapse;margin-top:6px}
+.edu td{padding:12px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.edu td:last-child{text-align:right;font-weight:800;font-size:20px;white-space:nowrap}
+.edu small{display:block;color:var(--soft);font-size:14px}
+footer{background:var(--brick);color:#fff}
+footer .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:18px;margin-top:26px}
+footer a{font-weight:700;overflow-wrap:anywhere}
+footer small{display:block;margin-top:30px;opacity:.85;font-size:14px}
+.note{font-size:13.5px;color:var(--soft);margin-top:10px}
+@media(max-width:1100px){.integ{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:980px){.feat,.integ,.exp{grid-template-columns:minmax(0,1fr)}.ecols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}.more{grid-template-columns:minmax(0,1fr)}.wa{grid-template-columns:minmax(0,1fr)}.phone{max-width:300px;margin:0 auto;width:100%}.gain{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.swarm{grid-template-columns:repeat(2,minmax(0,1fr))}.form{grid-template-columns:minmax(0,1fr)}.flow div{font-size:13px;margin:0 6px}.flow div+div::before{left:-14px;width:12px}.console pre{min-height:280px;font-size:13.5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cell,.bar div,.flow div{transition:none}.checks li.run i{animation:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <b><i aria-hidden="true"></i>Sindhu Guntupalli</b>
+    <ul>
+      <li><a href="#featured">Featured work</a></li>
+      <li><a href="#integrations">Integrations</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="band" style="padding-bottom:clamp(24px,3vw,40px)">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Sindhu Guntupalli</h1>
+        <p class="lead">Java backend developer at Tata Consultancy Services. I build the APIs, integrations and fixes behind an enterprise supply chain platform. This site works the same way: try things.</p>
+        <p class="meta">Hyderabad, India · Java 21 · Spring Boot · PostgreSQL · AWS</p>
+      </div>
+      <div class="links">
+        <a class="btn main" href="mailto:sindhuchowdary2329@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a>
+        <a class="btn" href="https://github.com/sindhu2329"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+        <a class="btn" href="https://leetcode.com/u/sindhu_2329/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M14 3 6.5 10.5a2.5 2.5 0 0 0 0 3.5L12 19.5a2.5 2.5 0 0 0 3.5 0L17 18"/><path d="M9 12h11"/></svg>LeetCode</a>
+      </div>
+    </div>
+
+    <div class="console" aria-label="Profile API console">
+      <div class="cbar">
+        <span class="verb">GET</span>
+        <select id="ep" aria-label="Endpoint">
+          <option value="me">/api/v1/developers/sindhu</option>
+          <option value="stack">/api/v1/developers/sindhu/stack</option>
+          <option value="work">/api/v1/developers/sindhu/experience</option>
+          <option value="edu">/api/v1/developers/sindhu/education</option>
+        </select>
+        <button class="send" id="send">Send</button>
+      </div>
+      <div class="status" id="cstat"><b>200 OK</b> · application/json · 41 ms</div>
+      <pre id="cout" aria-live="polite"></pre>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="featured" style="padding-top:clamp(24px,3vw,40px)">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Featured work</h2>
+        <p class="sub">The migration I led at TCS, next to a peer-to-peer downloader you can run in your browser.</p>
+      </div>
+    </div>
+    <div class="feat">
+      <article class="card cs">
+        <span class="tag">Case study · TCS</span>
+        <h3 style="margin-top:10px;font-size:24px">Taking an enterprise Spring Boot app from Java 11 to Java 21</h3>
+        <p class="why">A supply chain application in daily use, moved two LTS releases forward without stopping feature work. Pick a problem, then flip between the Java 11 code and the fix.</p>
+        <div class="row" style="margin-top:14px;justify-content:space-between">
+          <div class="seg" id="issues" role="group" aria-label="Migration issue"></div>
+          <div class="seg" id="ver" role="group" aria-label="Code version">
+            <button aria-pressed="true" data-v="before">Java 11</button>
+            <button aria-pressed="false" data-v="after">Java 21</button>
+          </div>
+        </div>
+        <div class="code">
+          <div class="cap"><span id="cfile"></span><span id="cnote"></span></div>
+          <pre id="ccode"></pre>
+        </div>
+        <p class="why" id="cwhy"></p>
+        <div class="row" style="justify-content:space-between;margin-top:16px">
+          <h3 style="font-size:18px">How I verified it</h3>
+          <button class="btn sm" id="runchecks">Run the checks</button>
+        </div>
+        <ul class="checks" id="checks"></ul>
+        <div class="gain">
+          <div><b>Current LTS</b>Runs on Java 21, the long-term support release</div>
+          <div><b>Newer language</b>Records, switch expressions, pattern matching</div>
+          <div><b>Cleaner build</b>Dependencies updated, no JDK-internal hacks</div>
+        </div>
+      </article>
+
+      <article class="card" id="torrent">
+        <span class="tag">Live demo · C++ project</span>
+        <h3 style="margin-top:10px;font-size:24px">MiniTorrent: download a file from four peers</h3>
+        <p class="why">The tracker hands out a manifest of SHA-256 hashes. Chunks arrive from whichever peer is free, and each one is hashed in your browser before it's accepted.</p>
+        <div class="row" style="margin-top:14px">
+          <button class="btn main" id="tgo">Download sample.bin</button>
+          <button class="btn sm" id="treset">Reset</button>
+          <label class="switch"><input type="checkbox" id="tbad" checked> Peer C sends a corrupt chunk</label>
+        </div>
+        <div class="swarm" id="peers"></div>
+        <div class="file" id="cells" aria-label="File chunks"></div>
+        <div class="bar"><div id="tbar"></div></div>
+        <div class="tline"><span id="tprog">0 of 32 chunks verified</span><span id="tstat" class="mono" style="font-size:14px">idle</span></div>
+        <div class="log" id="tlog" aria-live="polite"></div>
+        <p class="note">The original is C++ with TCP sockets and threads; this browser version mirrors its logic. The hashes are real SHA-256.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="integrations" style="background:color-mix(in srgb,var(--ink) 5%,var(--bg))">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Enterprise integrations</h2>
+        <p class="sub">Two third-party integrations I built end to end at TCS. Both sandboxes are simulated in the page; no real tickets or messages are sent.</p>
+      </div>
+    </div>
+    <div class="integ">
+      <article class="card">
+        <span class="tag">ManageEngine ServiceDesk</span>
+        <h3 style="margin-top:10px">Raise a ticket, then sync its status</h3>
+        <div class="flow" aria-hidden="true"><div id="f0">Supply chain app</div><div id="f1">ManageEngine API</div><div id="f2">PostgreSQL</div></div>
+        <div class="form">
+          <label class="full">Subject<input id="msub" value="Shipment sync failing for warehouse HYD-02"></label>
+          <label>Priority<select id="mpri"><option>High</option><option selected>Medium</option><option>Low</option></select></label>
+          <label>Category<select id="mcat"><option>Integration</option><option>Inventory</option><option>Access request</option></select></label>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <button class="btn main" id="mraise">Raise ticket</button>
+          <button class="btn" id="msync" disabled>Run status sync</button>
+        </div>
+        <div class="ticket" id="mticket"><span style="color:var(--soft)">No ticket yet. Raise one to see the API call.</span></div>
+        <div class="jtabs seg" id="mtabs" role="group" aria-label="Payload">
+          <button aria-pressed="true" data-t="req">Request</button>
+          <button aria-pressed="false" data-t="res">Response</button>
+          <button aria-pressed="false" data-t="db">Database row</button>
+        </div>
+        <div class="jbox"><div class="cap" id="mcap">waiting for first call</div><pre id="mjson"></pre></div>
+      </article>
+
+      <article class="card">
+        <span class="tag">WhatsApp notifications</span>
+        <h3 style="margin-top:10px">Fill a template, queue the message</h3>
+        <div class="wa" style="margin-top:14px">
+          <div class="ctrl">
+            <label>Template<select id="wtpl"></select></label>
+            <div class="tpl" id="wbody"></div>
+            <div id="wvars" style="display:grid;gap:10px"></div>
+            <label>Send<select id="wwhen"><option value="0">Now</option><option value="1">Scheduled, next batch</option></select></label>
+            <button class="btn main" id="wqueue">Queue message</button>
+            <table class="queue"><thead><tr><th>Template</th><th>Status</th></tr></thead><tbody id="wq"><tr><td colspan="2" style="color:var(--soft)">Queue is empty</td></tr></tbody></table>
+          </div>
+          <div class="phone" aria-label="Phone preview">
+            <div class="screen">
+              <div class="wtop"><i>SC</i><div>Supply Chain Alerts<small>Business account</small></div></div>
+              <div class="chat" id="wchat"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="experience">
+  <div class="wrap exp">
+    <div>
+      <h2>Experience</h2>
+      <p class="sub" style="margin-top:14px"><b style="color:#ece6dc">Software Developer</b><br>Tata Consultancy Services<br>June 2024 – Present</p>
+      <p class="sub">Backend services for an enterprise Supply Chain Management application, in Java and Spring Boot on a microservices architecture.</p>
+    </div>
+    <div class="ecols">
+      <div>
+        <h3 class="h">Build</h3>
+        <ul class="bul">
+          <li>Develop and enhance backend services and server-side logic with Java and Spring Boot.</li>
+          <li>Design RESTful APIs and business logic across Controller, Service and DAO layers.</li>
+          <li>Validations, CRUD, queries, joins and stored procedures with Spring Data JPA and Hibernate.</li>
+          <li>Internal workflows and service-to-service communication between microservices.</li>
+          <li>New services and enhancements in an established enterprise codebase.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="h">Integrate and secure</h3>
+        <ul class="bul">
+          <li>WhatsApp notifications: templates, database-configured messaging data, backend processing and scheduling.</li>
+          <li>ManageEngine: raising, updating and syncing tickets, with authentication and ticket storage.</li>
+          <li>Spring Security and JWT with role-based access control.</li>
+          <li>Persistence and transactions with Spring Data JPA, Hibernate, JDBC and PostgreSQL.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="h">Keep it running</h3>
+        <ul class="bul">
+          <li>Led the Java 11 to 21 migration: compatibility, dependencies, configuration, performance.</li>
+          <li>Production issues traced through logs, stack traces and database records to a root cause and a fix.</li>
+          <li>Postman, DBeaver, IntelliJ IDEA, Maven and Git for testing, debugging and builds.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head"><h2>Additional projects</h2></div>
+    <div class="more">
+      <article class="card">
+        <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect x="4" y="14" width="50" height="32" rx="5" fill="var(--ink)"/><rect x="4" y="21" width="50" height="6" fill="var(--bg)"/><rect x="10" y="34" width="16" height="5" rx="1.5" fill="var(--bg)"/><circle cx="48" cy="44" r="12" fill="var(--brick)"/><path d="M48 37v8M48 49.5v.5" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+        <div>
+          <h3>Credit card fraud detection</h3>
+          <div class="chips"><span>Python</span><span>Pandas</span><span>Scikit-learn</span><span>XGBoost</span><span>SMOTE</span></div>
+          <ul class="bul">
+            <li>Classifies transactions as fraudulent or legitimate on a highly imbalanced dataset.</li>
+            <li>EDA and preprocessing: scaled amount and time, missing values, class distribution.</li>
+            <li>SMOTE oversampling, random undersampling and stratified splits for the imbalance.</li>
+            <li>Logistic Regression, Decision Tree, Random Forest and XGBoost, tuned with GridSearchCV and k-fold cross-validation.</li>
+            <li>Measured by precision, recall, F1, ROC-AUC and the confusion matrix, favouring recall.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="card">
+        <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path d="M4 32c7-12 17-18 28-18s21 6 28 18c-7 12-17 18-28 18S11 44 4 32z" fill="var(--ink)"/><circle cx="32" cy="32" r="9" fill="var(--brick)"/><circle cx="32" cy="32" r="3.5" fill="var(--ink)"/><path d="M8 24c6-7 14-10 24-10s18 3 24 10" fill="none" stroke="var(--bg)" stroke-width="4"/></svg>
+        <div>
+          <h3>Drowsiness detection system</h3>
+          <div class="chips"><span>Python</span><span>CNN</span><span>OpenCV</span><span>Machine learning</span></div>
+          <ul class="bul">
+            <li>Real-time driver drowsiness detection with a convolutional neural network. Final-year project.</li>
+            <li>OpenCV facial-feature detection tracks eye movement and blinking.</li>
+            <li>Alerts the driver when signs of fatigue appear.</li>
+            <li>Accuracy improved through training and testing on image datasets.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="skills" style="padding-top:0">
+  <div class="wrap exp" style="grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)">
+    <div>
+      <h2 style="margin-bottom:18px">Skills</h2>
+      <div class="skills" id="skl"></div>
+    </div>
+    <div>
+      <h2 style="margin-bottom:10px">Education</h2>
+      <table class="edu">
+        <tr><td><b>B.Tech, Computer Science and Engineering</b><small>Bharath Institute of Higher Education and Research, Chennai · 2019–2023</small></td><td>9.4</td></tr>
+        <tr><td><b>Intermediate</b><small>Krishnaveni Junior College, Khammam · 2017–2019</small></td><td>9.6</td></tr>
+        <tr><td><b>SSC</b><small>Kakatiya Techno School, Khammam · 2016–2017</small></td><td>9.7</td></tr>
+      </table>
+      <p class="note">CGPA out of 10.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <h2 style="color:#fff">Hiring for Java backend roles?</h2>
+    <p style="max-width:38em;margin-top:12px">I'm looking for SDE and backend engineering roles. Email is the fastest way to reach me.</p>
+    <div class="grid">
+      <div>Email<br><a href="mailto:sindhuchowdary2329@gmail.com">sindhuchowdary2329@gmail.com</a></div>
+      <div>GitHub<br><a href="https://github.com/sindhu2329">github.com/sindhu2329</a></div>
+      <div>LeetCode<br><a href="https://leetcode.com/u/sindhu_2329/">leetcode.com/u/sindhu_2329</a></div>
+      <div>Based in<br><b>Hyderabad, India</b></div>
+    </div>
+    <small>© 2026 Sindhu Guntupalli</small>
+  </div>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = t => String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const sleep = ms => new Promise(r => setTimeout(r, still ? 0 : ms));
+const json = o => esc(JSON.stringify(o, null, 2)).replace(/("(?:[^"\\]|\\.)*")(\s*:)?|\b(true|false|null)\b|(-?\d+(?:\.\d+)?)/g,
+  (m, str, col, lit, num) => str ? (col ? `<span class="k">${str}</span>${col}` : `<span class="s">${str}</span>`) : lit ? `<span class="t">${lit}</span>` : `<span class="n">${num}</span>`);
+
+/* ---------- hero console ---------- */
+const profile = {
+  me: {name:"Sindhu Guntupalli", role:"Java Backend Developer", company:"Tata Consultancy Services", since:"2024-06", location:"Hyderabad, India", focus:["REST APIs","microservices","third-party integrations","production support"], highlight:"Led the Java 11 to Java 21 migration", openTo:"SDE / backend engineering roles", links:{github:"github.com/sindhu2329", leetcode:"leetcode.com/u/sindhu_2329"}},
+  stack: {languages:["Java 21","SQL","C++","Python"], backend:["Spring Boot","Spring MVC","Spring Security","JWT","Spring Data JPA","Hibernate","JDBC"], data:["PostgreSQL","H2"], cloud:["EC2","ECS/EKS","Lambda","API Gateway","S3","RDS","CloudWatch","IAM"], tooling:["Git","Maven","Jenkins","GitHub Actions","Postman","DBeaver","IntelliJ IDEA"], messaging:{kafka:"working knowledge"}},
+  work: [{company:"Tata Consultancy Services", title:"Software Developer", from:"2024-06", to:null, domain:"Supply Chain Management", shipped:["Java 11 → 21 migration","WhatsApp notification integration","ManageEngine ticket integration","Spring Security + JWT (RBAC)"]}],
+  edu: [{degree:"B.Tech, Computer Science and Engineering", school:"Bharath Institute of Higher Education and Research", years:"2019-2023", cgpa:9.4},{level:"Intermediate", school:"Krishnaveni Junior College", years:"2017-2019", cgpa:9.6},{level:"SSC", school:"Kakatiya Techno School", years:"2016-2017", cgpa:9.7}]
+};
+const cout = $('cout'), cstat = $('cstat');
+let runId = 0;
+const show = async (key, animate) => {
+  const id = ++runId;
+  const html = json(profile[key]);
+  const ms = 18 + Math.floor(Math.random() * 40);
+  if (!animate || still) { cstat.innerHTML = `<b>200 OK</b> · application/json · ${ms} ms`; cout.innerHTML = html; return; }
+  cstat.textContent = 'sending…'; cout.innerHTML = '';
+  await sleep(ms * 6);
+  if (id !== runId) return;
+  cstat.innerHTML = `<b>200 OK</b> · application/json · ${ms} ms`;
+  const lines = html.split('\n');
+  for (let i = 1; i <= lines.length; i++) { if (id !== runId) return; cout.innerHTML = lines.slice(0, i).join('\n'); await sleep(28); }
+};
+$('send').addEventListener('click', () => show($('ep').value, true));
+$('ep').addEventListener('change', () => show($('ep').value, true));
+show('me', false);
+
+/* ---------- migration case study ---------- */
+const jhl = src => esc(src).split('\n').map(l => {
+  const mark = l.startsWith('-') ? 'del' : l.startsWith('+') ? 'ins' : '';
+  let body = mark ? l.slice(1) : l;
+  body = body.replace(/(\/\/.*$|&lt;!--.*?--&gt;)|("[^"]*")|(@\w+)|\b(import|package|public|private|final|class|record|return|new|switch|case|default|var|static|void|if|instanceof)\b|\b(String|Long|Integer|Object|Exception)\b/g,
+    (m, c, s, a, k, t) => c ? `<span class="c">${c}</span>` : s ? `<span class="s">${s}</span>` : a ? `<span class="a">${a}</span>` : k ? `<span class="k">${k}</span>` : `<span class="t">${t}</span>`);
+  return mark ? `<span class="${mark}">${mark === 'del' ? '−' : '+'} ${body}</span>` : '  ' + body;
+}).join('\n');
+const issues = [
+  {name:"javax → jakarta",
+   before:{file:"Shipment.java", note:"compiles on Java 11 + Spring Boot 2", code:
+`-import javax.persistence.Entity;
+-import javax.persistence.Id;
+-import javax.validation.constraints.NotNull;
+
+@Entity
+public class Shipment {
+    @Id
+    private Long id;
+
+    @NotNull
+    private String status;
+}`},
+   after:{file:"Shipment.java", note:"Java 21 + Spring Boot 3", code:
+`+import jakarta.persistence.Entity;
++import jakarta.persistence.Id;
++import jakarta.validation.constraints.NotNull;
+
+@Entity
+public class Shipment {
+    @Id
+    private Long id;
+
+    @NotNull
+    private String status;
+}`},
+   why:"Spring Boot 3 needs Java 17 or later and moves from Java EE to Jakarta EE, so every javax.persistence and javax.validation import breaks at once. The fix is mechanical but wide: rewrite the imports across entities, validators and filters, then upgrade Hibernate and the libraries that still pulled in javax."},
+  {name:"Blocked JDK internals",
+   before:{file:"mvn clean install", note:"fails on JDK 21", code:
+`// Build output on JDK 21
+java.lang.IllegalAccessError: class lombok.javac.apt.LombokProcessor
+  cannot access class com.sun.tools.javac.processing.JavacProcessingEnvironment
+  (in module jdk.compiler) because module jdk.compiler does not export
+  com.sun.tools.javac.processing to unnamed module
+
+-<lombok.version>1.18.12</lombok.version>`},
+   after:{file:"pom.xml", note:"builds on JDK 21", code:
+`<properties>
+    <java.version>21</java.version>
++    <lombok.version>1.18.30</lombok.version>
+</properties>
+
+// No --add-opens flags: upgrade the library
+// that reached into JDK internals instead.`},
+   why:"Java 11 only warned about illegal reflective access; Java 17 and later enforce strong encapsulation, so older libraries that reached into JDK internals fail at build or start-up. I ran jdeps to find them and upgraded each one rather than forcing modules open with flags."},
+  {name:"Modern Java 21",
+   before:{file:"TicketStatusMapper.java", note:"Java 11 style", code:
+`public class TicketDto {
+    private final String id;
+    private final String status;
+    // constructor, getters, equals, hashCode, toString …
+}
+
+String label;
+-switch (status) {
+-    case "OPEN": label = "Open"; break;
+-    case "IN_PROGRESS": label = "In progress"; break;
+-    default: label = "Unknown";
+-}`},
+   after:{file:"TicketStatusMapper.java", note:"Java 21", code:
+`+public record TicketDto(String id, String status) {}
+
++String label = switch (status) {
++    case "OPEN" -> "Open";
++    case "IN_PROGRESS" -> "In progress";
++    default -> "Unknown";
++};`},
+   why:"Once the build was green, Java 21 let the team retire boilerplate: records for immutable DTOs, switch expressions instead of fall-through blocks. Smaller classes, fewer places for bugs."}
+];
+let iss = 0, ver = 'before';
+const renderCase = () => {
+  const it = issues[iss], v = it[ver];
+  $('cfile').textContent = v.file; $('cnote').textContent = v.note;
+  $('ccode').innerHTML = jhl(v.code);
+  $('cwhy').textContent = it.why;
+  [...$('issues').children].forEach((b, i) => b.setAttribute('aria-pressed', i === iss));
+  [...$('ver').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.v === ver));
+};
+$('issues').innerHTML = issues.map((it, i) => `<button data-i="${i}">${esc(it.name)}</button>`).join('');
+$('issues').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; iss = +b.dataset.i; ver = 'before'; renderCase(); });
+$('ver').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ver = b.dataset.v; renderCase(); });
+renderCase();
+const checks = [
+  ["jdeps --jdk-internals", "find every library using blocked JDK APIs"],
+  ["Compile on JDK 21 with -Xlint:deprecation", "fix removed and deprecated API calls"],
+  ["Unit and integration tests", "full suite green on the new runtime"],
+  ["Postman regression collections", "every REST endpoint returns what it did on Java 11"],
+  ["Staging deploy and log watch", "compare errors and response times with the old build"]
+];
+$('checks').innerHTML = checks.map(c => `<li><i></i><span><b>${esc(c[0])}</b> · ${esc(c[1])}</span></li>`).join('');
+let checking = false;
+$('runchecks').addEventListener('click', async () => {
+  if (checking) return; checking = true;
+  const items = [...$('checks').children];
+  items.forEach(li => { li.className = ''; li.querySelector('i').textContent = ''; });
+  for (const li of items) { li.className = 'run'; await sleep(650); li.className = 'done'; li.querySelector('i').textContent = '✓'; }
+  checking = false;
+});
+
+/* ---------- MiniTorrent ---------- */
+const N = 32, SIZE = 512;
+const peers = [{id:'A', c:'var(--pA)'}, {id:'B', c:'var(--pB)'}, {id:'C', c:'var(--pC)'}, {id:'D', c:'var(--pD)'}];
+let seed = 20261128;
+const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const data = Array.from({length:N}, () => { const a = new Uint8Array(SIZE); for (let i = 0; i < SIZE; i++) a[i] = Math.floor(rnd() * 256); return a; });
+peers.forEach((p, i) => { p.has = new Set(); for (let k = 0; k < N; k++) if (rnd() < 0.62 || k % 4 === i) p.has.add(k); p.sent = 0; });
+const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+const sha = async bytes => { try { return hex(await crypto.subtle.digest('SHA-256', bytes)); } catch (e) { let h = 0; for (const b of bytes) h = (h * 31 + b) >>> 0; return h.toString(16).padStart(8, '0').repeat(8); } };
+let manifest = null;
+const cells = $('cells'), tlog = $('tlog');
+cells.innerHTML = Array.from({length:N}, (_, i) => `<div class="cell" id="c${i}">${String(i).padStart(2,'0')}</div>`).join('');
+const renderPeers = () => { $('peers').innerHTML = peers.map(p => `<div class="peer${p.busy ? ' busy' : ''}${p.id === 'C' && $('tbad').checked ? ' bad' : ''}" id="p${p.id}"><b><i style="background:${p.c}"></i>Peer ${p.id}</b><span>${p.has.size} chunks · sent ${p.sent}</span></div>`).join(''); };
+const log = (html) => { tlog.insertAdjacentHTML('beforeend', html + '<br>'); tlog.scrollTop = tlog.scrollHeight; };
+let tRun = 0, tBusy = false;
+const resetT = () => {
+  tRun++; tBusy = false;
+  peers.forEach(p => { p.sent = 0; p.busy = false; });
+  for (let i = 0; i < N; i++) { const c = $('c' + i); c.className = 'cell'; c.style.background = ''; }
+  $('tbar').style.width = '0'; $('tprog').textContent = `0 of ${N} chunks verified`; $('tstat').textContent = 'idle';
+  tlog.innerHTML = ''; log('<span class="c">tracker: sample.bin · 32 chunks × 512 B · 4 peers online</span>');
+  $('tgo').disabled = false; renderPeers();
+};
+$('tbad').addEventListener('change', renderPeers);
+$('treset').addEventListener('click', resetT);
+$('tgo').addEventListener('click', async () => {
+  if (tBusy) return; tBusy = true; $('tgo').disabled = true;
+  const run = ++tRun;
+  if (!manifest) manifest = await Promise.all(data.map(d => sha(d)));
+  log(`<span class="c">manifest loaded: ${N} SHA-256 hashes</span>`);
+  $('tstat').textContent = 'downloading';
+  const need = new Set(Array.from({length:N}, (_, i) => i));
+  const inflight = new Set();
+  let corruptLeft = $('tbad').checked ? 1 : 0, done = 0;
+  const avoid = {};
+  const worker = async p => {
+    while (run === tRun && need.size + inflight.size > 0) {
+      const options = [...need].filter(k => p.has.has(k) && !inflight.has(k) && (avoid[k] !== p.id || !peers.some(q => q !== p && q.has.has(k))));
+      if (!options.length) { if (!need.size) return; await sleep(120); continue; }
+      const rarity = k => peers.filter(q => q.has.has(k)).length;
+      options.sort((a, b) => rarity(a) - rarity(b) || a - b);
+      const k = options[0]; need.delete(k); inflight.add(k);
+      p.busy = true; renderPeers();
+      const cell = $('c' + k); cell.classList.add('fly'); cell.style.background = `color-mix(in srgb, ${p.c} 35%, transparent)`;
+      await sleep(260 + rnd() * 520);
+      if (run !== tRun) return;
+      let bytes = data[k];
+      if (p.id === 'C' && corruptLeft > 0) { corruptLeft--; bytes = data[k].slice(); bytes[7] ^= 0xff; }
+      const got = await sha(bytes);
+      p.sent++; p.busy = false; inflight.delete(k);
+      if (got === manifest[k]) {
+        done++; cell.className = 'cell got ok'; cell.style.background = p.c;
+        log(`chunk ${String(k).padStart(2,'0')} ← peer ${p.id} · sha256 ${got.slice(0,10)}… <span class="good">✓ match</span>`);
+      } else {
+        cell.className = 'cell fail'; cell.style.background = '';
+        log(`<span class="bad">chunk ${String(k).padStart(2,'0')} ← peer ${p.id} · sha256 ${got.slice(0,10)}… ✗ expected ${manifest[k].slice(0,10)}…, discarded</span>`);
+        avoid[k] = p.id;
+        await sleep(500); cell.className = 'cell'; cell.style.background = ''; need.add(k);
+        log('<span class="c">re-requesting chunk ' + String(k).padStart(2,'0') + ' from another peer</span>');
+      }
+      $('tbar').style.width = (done / N * 100) + '%';
+      $('tprog').textContent = `${done} of ${N} chunks verified`;
+      renderPeers();
+    }
+  };
+  await Promise.all(peers.map(worker));
+  if (run !== tRun) return;
+  peers.forEach(p => p.busy = false); renderPeers();
+  $('tstat').textContent = 'complete';
+  log(`<span class="good">sample.bin assembled · ${N * SIZE} bytes · all ${N} chunks verified</span>`);
+  tBusy = false;
+});
+resetT();
+
+/* ---------- ManageEngine ---------- */
+const states = ['Open', 'In Progress', 'Resolved', 'Closed'];
+let ticket = null, mview = 'req', last = {req:null, res:null, db:null, cap:{}};
+const flowOn = async () => { for (const id of ['f0','f1','f2']) { $(id).classList.add('on'); await sleep(260); } await sleep(300); ['f0','f1','f2'].forEach(id => $(id).classList.remove('on')); };
+const stamp = () => new Date().toISOString().slice(0, 19) + 'Z';
+const renderM = () => {
+  $('mjson').innerHTML = last[mview] ? json(last[mview]) : '';
+  $('mcap').textContent = last.cap[mview] || 'waiting for first call';
+  [...$('mtabs').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.t === mview));
+  if (ticket) $('mticket').innerHTML = `<div><b class="mono">#${ticket.id}</b> · ${esc(ticket.subject)}<br><span style="color:var(--soft);font-size:14px">${esc(ticket.priority)} priority · ${esc(ticket.category)} · synced ${ticket.synced}</span></div><span class="pill ${ticket.status.split(' ')[0]}">${ticket.status}</span>`;
+};
+$('mtabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mview = b.dataset.t; renderM(); });
+$('mraise').addEventListener('click', async () => {
+  const subject = $('msub').value.trim() || 'Untitled ticket';
+  const id = String(400000 + Math.floor(Math.random() * 99999));
+  ticket = {id, subject, priority:$('mpri').value, category:$('mcat').value, status:'Open', synced:stamp().slice(11, 19)};
+  last.req = {request:{subject, priority:{name:ticket.priority}, category:{name:ticket.category}, requester:{email_id:"scm-integration@company.example"}, udf_fields:{udf_sline_warehouse:"HYD-02"}}};
+  last.cap.req = 'POST /api/v3/requests · Authorization: Zoho-oauthtoken ••••';
+  last.res = {request:{id, subject, status:{name:"Open"}, created_time:{display_value:stamp()}}, response_status:{status_code:2000, status:"success"}};
+  last.cap.res = '201 Created · ManageEngine ServiceDesk Plus';
+  last.db = {table:"me_ticket", operation:"INSERT", row:{me_request_id:id, subject, priority:ticket.priority, status:"Open", last_synced_at:stamp()}};
+  last.cap.db = 'INSERT INTO me_ticket … · PostgreSQL';
+  mview = 'res'; $('msync').disabled = false;
+  await flowOn(); renderM();
+});
+$('msync').addEventListener('click', async () => {
+  if (!ticket) return;
+  const i = states.indexOf(ticket.status);
+  const prev = ticket.status;
+  if (i < states.length - 1) ticket.status = states[i + 1];
+  ticket.synced = stamp().slice(11, 19);
+  last.req = {method:"GET", path:`/api/v3/requests/${ticket.id}`, scheduledJob:"TicketStatusSyncJob"};
+  last.cap.req = `GET /api/v3/requests/${ticket.id} · status sync job`;
+  last.res = {request:{id:ticket.id, status:{name:ticket.status}, last_updated_time:{display_value:stamp()}}, response_status:{status_code:2000, status:"success"}};
+  last.cap.res = '200 OK';
+  last.db = prev === ticket.status ? {table:"me_ticket", operation:"NO CHANGE", row:{me_request_id:ticket.id, status:ticket.status, last_synced_at:stamp()}} : {table:"me_ticket", operation:"UPDATE", changed:{status:[prev, ticket.status]}, row:{me_request_id:ticket.id, status:ticket.status, last_synced_at:stamp()}};
+  last.cap.db = prev === ticket.status ? 'already up to date' : `UPDATE me_ticket SET status = '${ticket.status}' …`;
+  if (ticket.status === 'Closed') $('msync').disabled = true;
+  mview = 'db'; await flowOn(); renderM();
+});
+renderM();
+
+/* ---------- WhatsApp ---------- */
+const tpls = [
+  {id:"shipment_dispatched", body:"Hi {{1}}, your shipment {{2}} has left our {{3}} warehouse. Expected delivery: {{4}}.", vars:[["Customer","Ravi"],["Shipment ID","SHP-20431"],["Warehouse","Hyderabad"],["Delivery date","2 Dec 2026"]]},
+  {id:"ticket_update", body:"Update on ticket #{{1}}: status changed to {{2}}. Our team will reach out if anything else is needed.", vars:[["Ticket ID","412087"],["Status","Resolved"]]},
+  {id:"delivery_delay", body:"Sorry {{1}}, order {{2}} is delayed by {{3}} because of {{4}}. We'll message you again when it moves.", vars:[["Customer","Meena"],["Order ID","ORD-7781"],["Delay","1 day"],["Reason","a carrier hold-up"]]}
+];
+$('wtpl').innerHTML = tpls.map((t, i) => `<option value="${i}">${t.id}</option>`).join('');
+const time = () => new Date().toTimeString().slice(0, 5);
+const fill = t => t.body.replace(/\{\{(\d)\}\}/g, (m, n) => ($('wv' + n)?.value || m));
+const sent = [];
+const renderW = () => {
+  const t = tpls[$('wtpl').value];
+  $('wbody').innerHTML = esc(t.body).replace(/\{\{\d\}\}/g, m => `<mark>${m}</mark>`);
+  const chat = sent.map(m => `<div class="bub">${esc(m.text)}<small>${m.time} ${m.state === 'delivered' ? '<b>✓✓</b>' : m.state === 'sent' ? '✓' : '🕓'}</small></div>`).join('');
+  $('wchat').innerHTML = chat + `<div class="bub preview">${esc(fill(t))}<small>preview</small></div>`;
+  $('wchat').scrollTop = $('wchat').scrollHeight;
+  $('wq').innerHTML = sent.length ? sent.slice().reverse().map(m => `<tr><td style="font-size:14px;overflow-wrap:anywhere">${m.tpl.replace(/_/g," ")}</td><td><span class="pill ${m.state === 'delivered' ? 'Resolved' : m.state === 'sent' ? 'Open' : 'In'}">${m.state}</span></td></tr>`).join('') : '<tr><td colspan="2" style="color:var(--soft)">Queue is empty</td></tr>';
+};
+const renderVars = () => {
+  const t = tpls[$('wtpl').value];
+  $('wvars').innerHTML = t.vars.map((v, i) => `<label>{{${i + 1}}} ${esc(v[0])}<input id="wv${i + 1}" value="${esc(v[1])}"></label>`).join('');
+  renderW();
+};
+$('wtpl').addEventListener('change', renderVars);
+$('wvars').addEventListener('input', renderW);
+$('wqueue').addEventListener('click', async () => {
+  const t = tpls[$('wtpl').value];
+  const m = {tpl:t.id, text:fill(t), time:time(), state:'queued'};
+  sent.push(m); if (sent.length > 6) sent.shift(); renderW();
+  await sleep($('wwhen').value === '1' ? 2600 : 900); m.state = 'sent'; renderW();
+  await sleep(1100); m.state = 'delivered'; renderW();
+});
+renderVars();
+
+/* ---------- skills ---------- */
+const skills = [
+  ["Languages", ["Java (11, 21)", "SQL", "C++", "Python"]],
+  ["Backend", ["Spring Boot", "Spring MVC", "Spring Security", "JWT", "Spring Data JPA", "Hibernate", "JDBC"]],
+  ["Architecture", ["RESTful APIs", "Microservices", "Distributed systems", "Cloud-native", "Layered architecture", "API Gateway"]],
+  ["Data", ["PostgreSQL", "H2", "Stored procedures", "Transactions"]],
+  ["AWS", ["EC2", "ECS/EKS", "Lambda", "API Gateway", "S3", "RDS", "CloudWatch", "IAM"]],
+  ["DevOps and tools", ["Git", "Maven", "Jenkins", "GitHub Actions", "CI/CD", "IntelliJ IDEA", "Postman", "DBeaver"]],
+  ["Messaging", ["Apache Kafka (working knowledge)"]],
+  ["Core concepts", ["OOP", "Data structures and algorithms", "Multithreading", "RBAC", "Debugging", "Performance tuning"]]
+];
+$('skl').innerHTML = skills.map(s => `<div><div class="label">${esc(s[0])}</div><div class="chips">${s[1].map(x => `<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
+}
+</script>
+</body>
+</html>
